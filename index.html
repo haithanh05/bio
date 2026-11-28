@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12131f">
+  <meta name="description" content="Góc nhỏ của Hải Thành — nơi lưu giữ các kênh kết nối và những điều thú vị.">
+  <meta property="og:title" content="Hải Thành — Retro Bio">
+  <meta property="og:description" content="Chào bạn! Đây là góc nhỏ lưu giữ các kênh kết nối và những điều thú vị của mình.">
+  <meta property="og:image" content="images/avt.jpg">
+  <link rel="icon" type="image/jpeg" href="images/avt.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css">
+  <link rel="stylesheet" href="style.css">
+  <title>Hải Thành — Retro Bio</title>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="container">
+      <div class="ambient-floaters" aria-hidden="true">
+        <span class="ambient-particle float-heart-one"><i class="nes-icon heart is-small"></i></span>
+        <span class="ambient-particle float-star-one"><i class="nes-icon star is-small"></i></span>
+        <span class="ambient-particle float-heart-two"><i class="nes-icon heart is-small"></i></span>
+        <span class="ambient-particle float-star-two"><i class="nes-icon star is-small"></i></span>
+      </div>
+
+      <!-- Thanh công cụ: nhặt xu hoặc mở QR của trang hiện tại. -->
+      <nav class="game-toolbar" aria-label="Công cụ trang cá nhân">
+        <button class="coin-counter" id="coin-button" type="button" aria-label="Nhặt xu, hiện có 0 xu">
+          <i class="nes-icon coin is-small" aria-hidden="true"></i>
+          <span>COINS: <b id="coin-count">00</b></span>
+        </button>
+        <button class="qr-button" id="qr-open" type="button" aria-label="Mở mã QR trang này" title="Mã QR">
+          <span aria-hidden="true">▦</span>
+        </button>
+      </nav>
+
+      <!-- Hồ sơ người chơi: thay avatar tại images/avt.jpg. -->
+      <header class="profile">
+        <div class="profile-heading">
+          <img class="avatar" src="images/avt.jpg" alt="Ảnh đại diện của Hải Thành" width="92" height="92">
+          <div class="profile-info">
+            <p class="eyebrow">PLAYER PROFILE</p>
+            <h1>Hải Thành</h1>
+            <p class="handle">@haithanh.05</p>
+            <div class="badges" aria-label="Huy hiệu người chơi">
+              <span class="badge">LV.21</span>
+              <span class="badge">PLAYER 01</span>
+              <span class="online-badge"><span class="online-dot"></span>ONLINE</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="nes-balloon from-left is-dark bio-balloon">
+          <p>Chào bạn! Mình là Thành. Đây là góc nhỏ lưu giữ các kênh kết nối và những điều thú vị của mình.</p>
+        </div>
+
+        <!-- Thú cưng NES.css nằm ngay trước đường ngăn của hồ sơ. -->
+        <div class="mascot-row" aria-label="Thú cưng pixel tương tác">
+          <button class="pet-button" type="button" aria-label="Chạm vào Kirby">
+            <i class="nes-kirby" aria-hidden="true"></i>
+          </button>
+          <button class="pet-button" type="button" aria-label="Chạm vào Bulbasaur">
+            <i class="nes-bulbasaur" aria-hidden="true"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Nhóm mạng xã hội và kết nối: mở liên kết ngoài trong tab mới. -->
+      <section class="link-group" aria-labelledby="social-title">
+        <h2 class="group-title" id="social-title"><span>[</span> MẠNG XÃ HỘI &amp; KẾT NỐI <span>]</span></h2>
+        <div class="link-list">
+          <a class="link-card nes-btn is-dark" href="https://www.facebook.com/haithanh2505" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon facebook is-large" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Facebook</strong><small>Cập nhật cuộc sống hằng ngày</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <div class="link-card contact-card nes-btn is-dark">
+            <a class="contact-main" href="https://zalo.me/0988305473" target="_blank" rel="noopener noreferrer">
+              <span class="link-icon"><i class="nes-icon star is-large zalo-icon" aria-hidden="true"></i></span>
+              <span class="link-copy"><strong>Zalo</strong><small>Nhắn tin trực tiếp • 0988305473</small></span>
+              <span class="link-arrow" aria-hidden="true">▶</span>
+            </a>
+            <button class="copy-button" type="button" data-copy="0988305473" data-copy-message="Đã sao chép SĐT Zalo!" aria-label="Sao chép số điện thoại Zalo" title="Sao chép SĐT">⧉</button>
+          </div>
+          <a class="link-card nes-btn is-dark" href="https://www.instagram.com/haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon instagram is-large" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Instagram</strong><small>Góc lưu giữ ảnh &amp; khoảnh khắc</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn is-dark" href="https://www.tiktok.com/@haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon star is-large tiktok-icon" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>TikTok</strong><small>Video ngắn giải trí &amp; đời thường</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn is-dark" href="https://locket.cam/haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon heart is-large locket-icon" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Locket</strong><small>Gửi ảnh trực tiếp lên màn hình chính</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn is-dark" href="https://www.youtube.com/@ht404notfound" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon youtube is-large" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>YouTube</strong><small>Kênh @ht404notfound</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Các dự án và góc lưu trữ cá nhân. -->
+      <section class="link-group" aria-labelledby="projects-title">
+        <h2 class="group-title" id="projects-title"><span>[</span> DỰ ÁN &amp; GÓC LƯU TRỮ <span>]</span></h2>
+        <div class="link-list">
+          <a class="link-card nes-btn is-dark" href="https://github.com/haithanh05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon icon-frame github-frame"><i class="nes-icon github is-large" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>GitHub</strong><small>Kho lưu trữ dự án cá nhân</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn is-dark" href="https://kyniem.ht05.id.vn/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon trophy is-large trophy-icon" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Web Kỷ Niệm</strong><small>Góc lưu giữ những kỷ niệm đáng nhớ</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Liên hệ và chuyển khoản: nút copy riêng hoặc popup QR. -->
+      <section class="link-group" aria-labelledby="contact-title">
+        <h2 class="group-title" id="contact-title"><span>[</span> LIÊN HỆ &amp; CHUYỂN KHOẢN NHANH <span>]</span></h2>
+        <div class="link-list">
+          <div class="link-card contact-card nes-btn is-dark">
+            <a class="contact-main" href="mailto:phamnguyenhaithanh4@gmail.com">
+              <span class="link-icon icon-frame gmail-frame"><i class="nes-icon gmail is-large" aria-hidden="true"></i></span>
+              <span class="link-copy"><strong>Gmail</strong><small>phamnguyenhaithanh4@gmail.com</small></span>
+              <span class="link-arrow" aria-hidden="true">▶</span>
+            </a>
+            <button class="copy-button" type="button" data-copy="phamnguyenhaithanh4@gmail.com" data-copy-message="Đã sao chép địa chỉ Gmail!" aria-label="Sao chép địa chỉ Gmail" title="Sao chép email">⧉</button>
+          </div>
+          <button class="link-card bank-card nes-btn is-dark" type="button" data-bank="mb">
+            <span class="link-icon"><i class="nes-icon coin is-large mb-icon" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>MB Bank</strong><small>STK: 472005472005 • Bấm mở QR</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </button>
+          <button class="link-card bank-card nes-btn is-dark" type="button" data-bank="vcb">
+            <span class="link-icon"><i class="nes-icon coin is-large vcb-icon" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Vietcombank (VCB)</strong><small>STK: 9988305473 • Bấm mở QR</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <div class="footer-mascots" aria-hidden="true">
+          <i class="nes-octocat animate"></i>
+          <i class="nes-pokeball"></i>
+        </div>
+        <div class="footer-hearts" aria-label="Ba trái tim">
+          <i class="nes-icon heart is-small" aria-hidden="true"></i>
+          <i class="nes-icon heart is-small" aria-hidden="true"></i>
+          <i class="nes-icon heart is-small" aria-hidden="true"></i>
+        </div>
+        <p>INSERT COIN <span aria-hidden="true">•</span> BUILT BY HAITHANH05</p>
+      </footer>
+    </div>
+  </main>
+
+  <!-- QR trang cá nhân được tạo theo URL hiện tại, kể cả khi triển khai GitHub Pages. -->
+  <dialog class="pixel-dialog" id="page-qr-dialog" aria-labelledby="page-qr-title">
+    <button class="dialog-close" type="button" data-close-dialog="page-qr-dialog" aria-label="Đóng">×</button>
+    <h2 id="page-qr-title">SCAN TO VISIT</h2>
+    <div id="page-qr-code" class="page-qr-code" aria-label="Mã QR dẫn tới trang này"></div>
+    <p class="dialog-url" id="page-qr-url"></p>
+  </dialog>
+
+  <!-- Modal VietQR dùng chung cho MB Bank và Vietcombank. -->
+  <dialog class="pixel-dialog bank-dialog" id="bank-dialog" aria-labelledby="bank-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog="bank-dialog" aria-label="Đóng">×</button>
+    <h2 id="bank-dialog-title">BANK TRANSFER</h2>
+    <p class="bank-dialog-name" id="bank-dialog-name"></p>
+    <img class="bank-qr-image" id="bank-qr-image" alt="Mã VietQR thanh toán">
+    <p class="recipient-name">PHAM NGUYEN HAI THANH</p>
+    <p class="bank-account-number" id="bank-account-number"></p>
+    <div class="bank-dialog-actions">
+      <button class="dialog-action" id="bank-copy-button" type="button">COPY STK</button>
+      <a class="dialog-action" id="bank-app-link" href="#" target="_blank" rel="noopener noreferrer">MỞ APP NGÂN HÀNG ↗</a>
+    </div>
+    <p class="bank-toast" id="bank-toast" role="status" aria-live="polite" hidden></p>
+    <p class="qr-error" id="bank-qr-error" hidden>Không tải được QR. Bạn vẫn có thể sao chép STK hoặc mở ứng dụng ngân hàng.</p>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <audio id="background-music" preload="auto"></audio>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
