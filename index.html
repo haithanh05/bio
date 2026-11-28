@@ -57,13 +57,13 @@
           <p>Chào bạn! Mình là Thành. Đây là góc nhỏ lưu giữ các kênh kết nối và những điều thú vị của mình.</p>
         </div>
 
-        <!-- Thú cưng NES.css nằm ngay trước đường ngăn của hồ sơ. -->
-        <div class="mascot-row" aria-label="Thú cưng pixel tương tác">
-          <button class="pet-button" type="button" aria-label="Chạm vào Kirby">
-            <i class="nes-kirby" aria-hidden="true"></i>
+        <!-- Sân chạy pet NES.css ngay dưới lời chào. -->
+        <div class="pet-track" data-pet-track role="group" aria-label="Đường chạy thú cưng đầu trang">
+          <button class="pet-runner is-running" type="button" data-speed="48" data-start="0.23" aria-label="Chạm vào Kirby">
+            <span class="pet-art"><i class="nes-kirby" aria-hidden="true"></i></span>
           </button>
-          <button class="pet-button" type="button" aria-label="Chạm vào Bulbasaur">
-            <i class="nes-bulbasaur" aria-hidden="true"></i>
+          <button class="pet-runner is-running" type="button" data-speed="62" data-start="0.77" aria-label="Chạm vào Bulbasaur">
+            <span class="pet-art"><i class="nes-bulbasaur" aria-hidden="true"></i></span>
           </button>
         </div>
       </header>
@@ -78,7 +78,7 @@
             <span class="link-arrow" aria-hidden="true">▶</span>
           </a>
           <div class="link-card contact-card nes-btn is-dark">
-            <a class="contact-main" href="https://zalo.me/0988305473" target="_blank" rel="noopener noreferrer">
+            <a class="contact-main zalo-link" href="https://zalo.me/0988305473">
               <span class="link-icon"><i class="nes-icon star is-large zalo-icon" aria-hidden="true"></i></span>
               <span class="link-copy"><strong>Zalo</strong><small>Nhắn tin trực tiếp • 0988305473</small></span>
               <span class="link-arrow" aria-hidden="true">▶</span>
@@ -150,9 +150,21 @@
         </div>
       </section>
 
+      <!-- Đường chạy cuối trang, gồm Charmander, Squirtle và Octocat. -->
+      <div class="pet-track footer-track" data-pet-track role="group" aria-label="Đường chạy thú cưng cuối trang">
+        <button class="pet-runner is-running" type="button" data-speed="55" data-start="0.16" aria-label="Chạm vào Charmander">
+          <span class="pet-art"><i class="nes-charmander" aria-hidden="true"></i></span>
+        </button>
+        <button class="pet-runner is-running" type="button" data-speed="41" data-start="0.5" aria-label="Chạm vào Squirtle">
+          <span class="pet-art"><i class="nes-squirtle" aria-hidden="true"></i></span>
+        </button>
+        <button class="pet-runner is-running" type="button" data-speed="68" data-start="0.84" aria-label="Chạm vào Octocat">
+          <span class="pet-art"><i class="nes-octocat animate" aria-hidden="true"></i></span>
+        </button>
+      </div>
+
       <footer class="page-footer">
         <div class="footer-mascots" aria-hidden="true">
-          <i class="nes-octocat animate"></i>
           <i class="nes-pokeball"></i>
         </div>
         <div class="footer-hearts" aria-label="Ba trái tim">
@@ -180,10 +192,22 @@
     <p class="bank-dialog-name" id="bank-dialog-name"></p>
     <img class="bank-qr-image" id="bank-qr-image" alt="Mã VietQR thanh toán">
     <p class="recipient-name">PHAM NGUYEN HAI THANH</p>
-    <p class="bank-account-number" id="bank-account-number"></p>
+    <div class="bank-account-row">
+      <p class="bank-account-number" id="bank-account-number"></p>
+      <button class="dialog-action account-copy-button" id="bank-copy-button" type="button">COPY STK</button>
+    </div>
     <div class="bank-dialog-actions">
-      <button class="dialog-action" id="bank-copy-button" type="button">COPY STK</button>
-      <a class="dialog-action" id="bank-app-link" href="#" target="_blank" rel="noopener noreferrer">MỞ APP NGÂN HÀNG ↗</a>
+      <a class="dialog-action primary-bank-app" id="bank-app-link" href="#">MỞ APP CHUYỂN TIỀN NGAY ↗</a>
+    </div>
+    <div class="other-bank-apps">
+      <p>MỞ BẰNG ỨNG DỤNG KHÁC</p>
+      <div class="bank-app-list">
+        <button class="bank-app-choice" type="button" data-app-code="momo">MoMo</button>
+        <button class="bank-app-choice" type="button" data-app-code="techcombank">Techcombank</button>
+        <button class="bank-app-choice" type="button" data-app-code="bidv">BIDV</button>
+        <button class="bank-app-choice" type="button" data-app-code="acb">ACB</button>
+        <button class="bank-app-choice" type="button" data-app-code="tpbank">TPBank</button>
+      </div>
     </div>
     <p class="bank-toast" id="bank-toast" role="status" aria-live="polite" hidden></p>
     <p class="qr-error" id="bank-qr-error" hidden>Không tải được QR. Bạn vẫn có thể sao chép STK hoặc mở ứng dụng ngân hàng.</p>

@@ -92,18 +92,40 @@ document.querySelectorAll(".link-card").forEach((card) => {
   });
 });
 
-// Đồng xu nảy lên và cộng điểm khi được nhấn.
+// Điều hướng cùng cửa sổ trên điện thoại để Universal Link có thể mở ứng dụng Zalo.
+function isMobileDevice() {
+  const userAgent = navigator.userAgent || "";
+  const isTouchMac = navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+  return /Android|iPhone|iPad|iPod|IEMobile|Windows Phone/i.test(userAgent) || isTouchMac;
+}
+
+const zaloLink = document.querySelector(".zalo-link");
+zaloLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  const url = "https://zalo.me/0988305473";
+  if (isMobileDevice()) {
+    window.location.href = url;
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+});
+
+// Đồng xu và pet cùng cộng điểm, đồng thời làm đồng xu trên HUD nảy lên.
 const coinButton = document.getElementById("coin-button");
 const coinCount = document.getElementById("coin-count");
 let coins = 0;
 
-coinButton.addEventListener("click", () => {
-  coins = (coins + 1) % 100;
+function addCoins(amount = 1) {
+  coins = (coins + amount) % 100;
   coinCount.textContent = String(coins).padStart(2, "0");
   coinButton.setAttribute("aria-label", `Nhặt xu, hiện có ${coins} xu`);
   coinButton.classList.remove("is-bouncing");
   void coinButton.offsetWidth;
   coinButton.classList.add("is-bouncing");
+}
+
+coinButton.addEventListener("click", () => {
+  addCoins();
   playClickSound("coin");
 });
 
@@ -180,28 +202,103 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
   });
 });
 
-// Thú cưng bật nhảy và phát trái tim pixel khi được chạm.
-const mascotRow = document.querySelector(".mascot-row");
-document.querySelectorAll(".pet-button").forEach((pet) => {
-  pet.addEventListener("click", () => {
-    pet.classList.remove("is-jumping");
-    void pet.offsetWidth;
-    pet.classList.add("is-jumping");
-    playClickSound("pet");
+// Hai đường chạy sử dụng requestAnimationFrame để pet đổi hướng, dừng nghỉ và chạy tiếp.
+const petRunnerStates = [];
+document.querySelectorAll("[data-pet-track]").forEach((track) => {
+  const runners = [...track.querySelectorAll(".pet-runner")];
 
-    const heart = document.createElement("i");
-    heart.className = "nes-icon heart is-small heart-particle";
-    heart.setAttribute("aria-hidden", "true");
-    heart.style.left = `${pet.offsetLeft + pet.offsetWidth / 2 - 7 + (Math.random() * 18 - 9)}px`;
-    heart.style.bottom = "9px";
-    mascotRow.appendChild(heart);
-    heart.addEventListener("animationend", () => heart.remove(), { once: true });
+  runners.forEach((runner, index) => {
+    const width = track.clientWidth;
+    const halfRunner = runner.offsetWidth / 2;
+    const minX = halfRunner + 3;
+    const maxX = Math.max(minX, width - halfRunner - 3);
+    const startRatio = Number(runner.dataset.start) || (index + 1) / (runners.length + 1);
+    const x = minX + (maxX - minX) * startRatio;
+    const state = {
+      track,
+      runner,
+      x,
+      direction: 1,
+      speed: Number(runner.dataset.speed) || 48,
+      pauseCountdown: 2.5 + Math.random() * 3.5,
+      pauseRemaining: 0
+    };
+
+    runner.style.left = `${x}px`;
+    runner.style.transform = "translate(-50%, -50%)";
+    petRunnerStates.push(state);
+
+    runner.addEventListener("click", () => {
+      runner.classList.remove("is-jumping");
+      void runner.offsetWidth;
+      runner.classList.add("is-jumping");
+      playClickSound("pet");
+      addCoins();
+
+      const trackBounds = track.getBoundingClientRect();
+      const runnerBounds = runner.getBoundingClientRect();
+      const heart = document.createElement("i");
+      heart.className = "nes-icon heart is-small heart-particle";
+      heart.setAttribute("aria-hidden", "true");
+      heart.style.left = `${runnerBounds.left - trackBounds.left + runnerBounds.width / 2}px`;
+      track.appendChild(heart);
+      heart.addEventListener("animationend", () => heart.remove(), { once: true });
+    });
+
+    runner.addEventListener("animationend", (event) => {
+      if (event.animationName === "pet-jump") runner.classList.remove("is-jumping");
+    });
   });
 });
 
-document.querySelectorAll(".pet-button").forEach((pet) => {
-  pet.addEventListener("animationend", () => pet.classList.remove("is-jumping"));
-});
+let previousFrameTime = 0;
+function animatePetRuns(frameTime) {
+  const deltaSeconds = previousFrameTime
+    ? Math.min((frameTime - previousFrameTime) / 1000, 0.05)
+    : 0;
+  previousFrameTime = frameTime;
+
+  petRunnerStates.forEach((state) => {
+    const halfRunner = state.runner.offsetWidth / 2;
+    const minX = halfRunner + 3;
+    const maxX = Math.max(minX, state.track.clientWidth - halfRunner - 3);
+    state.x = Math.min(maxX, Math.max(minX, state.x));
+
+    if (state.pauseRemaining > 0) {
+      state.pauseRemaining -= deltaSeconds;
+      if (state.pauseRemaining <= 0) {
+        state.pauseRemaining = 0;
+        state.runner.classList.remove("is-paused");
+        state.runner.classList.add("is-running");
+      }
+    } else {
+      state.x += state.direction * state.speed * deltaSeconds;
+      state.pauseCountdown -= deltaSeconds;
+
+      if (state.x >= maxX || state.x <= minX) {
+        state.x = Math.max(minX, Math.min(maxX, state.x));
+        state.direction *= -1;
+        if (Math.random() < 0.28) state.pauseCountdown = 0;
+      }
+
+      if (state.pauseCountdown <= 0) {
+        state.pauseRemaining = 1 + Math.random();
+        state.pauseCountdown = 3 + Math.random() * 5;
+        state.runner.classList.remove("is-running");
+        state.runner.classList.add("is-paused");
+      }
+    }
+
+    state.runner.style.left = `${state.x}px`;
+    state.runner.style.transform = state.direction < 0
+      ? "translate(-50%, -50%) scaleX(-1)"
+      : "translate(-50%, -50%)";
+  });
+
+  window.requestAnimationFrame(animatePetRuns);
+}
+
+window.requestAnimationFrame(animatePetRuns);
 
 // Mã QR của trang hiện tại.
 const pageQrDialog = document.getElementById("page-qr-dialog");
@@ -237,15 +334,17 @@ const banks = {
   mb: {
     name: "MB Bank",
     bankCode: "MB",
+    bankSuffix: "mb",
     account: "472005472005",
-    appUrl: "https://dl.vietqr.io/pay?app=mb",
+    appUrl: "https://dl.vietqr.io/pay?app=mb&ba=472005472005@mb&bn=PHAM%20NGUYEN%20HAI%20THANH",
     successMessage: "Đã sao chép STK MB Bank!"
   },
   vcb: {
     name: "Vietcombank",
     bankCode: "VCB",
+    bankSuffix: "vcb",
     account: "9988305473",
-    appUrl: "https://dl.vietqr.io/pay?app=vcb",
+    appUrl: "https://dl.vietqr.io/pay?app=vcb&ba=9988305473@vcb&bn=PHAM%20NGUYEN%20HAI%20THANH",
     successMessage: "Đã sao chép STK Vietcombank!"
   }
 };
@@ -271,6 +370,29 @@ document.querySelectorAll("[data-bank]").forEach((button) => {
     bankQrImage.src = qrUrl;
     bankDialog.showModal();
     await copyText(selectedBank.account, selectedBank.successMessage);
+  });
+});
+
+function launchBankApp(url) {
+  if (isMobileDevice()) {
+    window.location.href = url;
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+document.getElementById("bank-app-link").addEventListener("click", (event) => {
+  event.preventDefault();
+  launchBankApp(event.currentTarget.href);
+});
+
+document.querySelectorAll("[data-app-code]").forEach((button) => {
+  button.addEventListener("click", () => {
+    if (!selectedBank) return;
+    const appCode = button.dataset.appCode;
+    const recipient = encodeURIComponent("PHAM NGUYEN HAI THANH");
+    const appUrl = `https://dl.vietqr.io/pay?app=${encodeURIComponent(appCode)}&ba=${selectedBank.account}@${selectedBank.bankSuffix}&bn=${recipient}`;
+    launchBankApp(appUrl);
   });
 });
 

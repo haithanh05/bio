@@ -317,46 +317,85 @@ button {
   font: 19px/1.2 var(--body-font);
 }
 
-.mascot-row {
+.pet-track {
   position: relative;
-  display: flex;
-  min-height: 58px;
-  align-items: center;
-  justify-content: center;
-  gap: 54px;
-  margin: 3px 0 0;
+  width: 100%;
+  height: 78px;
+  overflow: hidden;
+  border-bottom: 1px dashed rgba(102, 217, 239, .38);
+  background: linear-gradient(180deg, transparent 0 76%, rgba(102, 217, 239, .035) 76% 100%);
+  touch-action: pan-y;
 }
 
-.pet-button {
+.intro-track {
+  margin-top: 2px;
+}
+
+.footer-track {
+  height: 82px;
+  margin: 19px 0 2px;
+  border-top: 1px dashed rgba(102, 217, 239, .35);
+}
+
+.pet-runner {
+  position: absolute;
+  top: 50%;
   display: grid;
-  width: 50px;
-  height: 50px;
+  width: 54px;
+  height: 54px;
   place-items: center;
   padding: 0;
   border: 0;
-  outline-offset: 3px;
+  outline-offset: 2px;
   background: transparent;
   cursor: pointer;
+  touch-action: manipulation;
+  -webkit-touch-callout: none;
+  will-change: left, transform;
 }
 
-.pet-button:focus-visible {
+.pet-runner:focus-visible {
   outline: 1px dashed var(--gold);
 }
 
-.pet-button > .nes-kirby,
-.pet-button > .nes-bulbasaur {
+.pet-art {
+  display: grid;
+  min-width: 48px;
+  min-height: 48px;
+  place-items: center;
+}
+
+.pet-runner .nes-kirby,
+.pet-runner .nes-bulbasaur,
+.pet-runner .nes-charmander,
+.pet-runner .nes-squirtle {
   display: block;
   transform: scale(.65);
   transform-origin: center;
 }
 
-.pet-button.is-jumping {
-  animation: pet-jump .48s steps(4, end);
+.pet-runner .nes-octocat {
+  display: block;
+  transform: scale(.47);
+  transform-origin: center;
+}
+
+.pet-runner.is-running .pet-art {
+  animation: pet-run-bob .3s steps(2, end) infinite;
+}
+
+.pet-runner.is-paused .pet-art {
+  animation: none;
+}
+
+.pet-runner.is-jumping .pet-art {
+  animation: pet-jump .62s cubic-bezier(.2, .75, .3, 1);
 }
 
 .heart-particle {
   position: absolute;
-  z-index: 4;
+  z-index: 3;
+  bottom: 3px;
   margin: 0 !important;
   color: #ff7394;
   pointer-events: none;
@@ -530,6 +569,11 @@ button {
   cursor: default;
 }
 
+.contact-card.nes-btn::before,
+.contact-card.nes-btn::after {
+  pointer-events: none;
+}
+
 .contact-main {
   display: flex;
   min-width: 0;
@@ -590,12 +634,6 @@ button {
   align-items: center;
   justify-content: center;
   gap: 16px;
-}
-
-.footer-mascots .nes-octocat {
-  display: block;
-  transform: scale(.5);
-  transform-origin: center;
 }
 
 .footer-mascots .nes-pokeball {
@@ -716,9 +754,23 @@ button {
 }
 
 .bank-account-number {
-  margin-bottom: 13px;
+  margin: 0;
   color: var(--gold);
   font-size: 21px;
+}
+
+.bank-account-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 0 0 13px;
+}
+
+.account-copy-button {
+  min-height: 31px;
+  padding: 5px 8px;
+  font-size: 7px;
 }
 
 .bank-dialog-actions {
@@ -726,6 +778,53 @@ button {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
+}
+
+.primary-bank-app {
+  width: 100%;
+  min-height: 42px;
+  border-color: var(--gold);
+  color: #fff3c6;
+  background: #44351d;
+  font-size: 8px;
+}
+
+.other-bank-apps {
+  margin-top: 15px;
+  padding-top: 11px;
+  border-top: 1px dashed #56617c;
+}
+
+.other-bank-apps > p {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font: 7px/1.6 var(--title-font);
+}
+
+.bank-app-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 7px;
+}
+
+.bank-app-choice {
+  min-width: 0;
+  min-height: 32px;
+  padding: 4px 5px;
+  border: 1px solid #687590;
+  color: #eafaff;
+  background: #202a3a;
+  font: 13px/1.1 var(--body-font);
+  overflow-wrap: anywhere;
+  white-space: normal;
+  cursor: pointer;
+}
+
+.bank-app-choice:hover,
+.bank-app-choice:focus-visible {
+  border-color: var(--cyan);
+  outline: none;
+  color: var(--cyan);
 }
 
 .dialog-action {
@@ -809,15 +908,20 @@ button {
 }
 
 @keyframes pet-jump {
+  0%, 100% { transform: translateY(0) scale(1); }
+  38% { transform: translateY(-25px) scale(1.06); }
+  70% { transform: translateY(3px) scale(.97); }
+}
+
+@keyframes pet-run-bob {
   0%, 100% { transform: translateY(0); }
-  35% { transform: translateY(-13px); }
-  70% { transform: translateY(2px); }
+  50% { transform: translateY(-3px); }
 }
 
 @keyframes heart-float {
-  0% { opacity: 0; transform: translateY(4px) scale(.55); }
+  0% { opacity: 0; transform: translate(-50%, 4px) scale(.55); }
   20% { opacity: 1; }
-  100% { opacity: 0; transform: translateY(-35px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -46px) scale(1); }
 }
 
 @keyframes ambient-rise {
@@ -925,8 +1029,12 @@ button {
     font-size: 17px;
   }
 
-  .mascot-row {
-    gap: 40px;
+  .pet-track {
+    height: 70px;
+  }
+
+  .footer-track {
+    height: 74px;
   }
 
   .group-title {
