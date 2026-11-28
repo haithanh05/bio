@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1a1c2c">
+  <meta name="description" content="Các kênh kết nối, dự án và góc lưu trữ của Hải Thành.">
+  <meta property="og:title" content="Hải Thành — Player Profile">
+  <meta property="og:description" content="Các kênh kết nối, dự án và góc lưu trữ của Hải Thành.">
+  <meta property="og:image" content="images/avt.jpg">
+  <link rel="icon" type="image/jpeg" href="images/avt.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Pixelify+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/nes.css@2.3.0/css/nes.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <title>Hải Thành — Player Profile</title>
+</head>
+<body>
+  <main class="page-shell">
+    <div class="arcade-frame">
+      <!-- Hồ sơ người chơi: thay ảnh tại images/avt.jpg và chỉnh thông tin tại đây. -->
+      <header class="profile">
+        <div class="profile-tools" aria-label="Công cụ">
+          <button class="tool-button nes-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Bật âm thanh 8-bit" title="Bật/tắt âm thanh">
+            <span aria-hidden="true">♫</span>
+          </button>
+          <button class="tool-button nes-btn" id="qr-open" type="button" aria-label="Mở mã QR trang này" title="Mã QR">
+            <span aria-hidden="true">▦</span>
+          </button>
+        </div>
+
+        <img class="avatar" src="images/avt.jpg" alt="Ảnh đại diện của Hải Thành" width="104" height="104">
+        <div class="profile-info">
+          <h1>Hải Thành</h1>
+          <p class="handle">@haithanh.05</p>
+          <div class="badges" aria-label="Thông tin người chơi">
+            <span class="profile-badge">LV.21</span>
+            <span class="profile-badge">IT Student</span>
+            <span class="online-status"><span class="online-dot"></span>Online</span>
+          </div>
+          <div class="nes-balloon from-left is-dark bio-balloon">
+            <p>Chào mừng đến với trạm dừng chân của mình! Nơi lưu giữ các kênh kết nối, góc code và kỷ niệm cá nhân.</p>
+          </div>
+        </div>
+      </header>
+
+      <!-- Nhóm mạng xã hội: các liên kết ngoài mở trong tab mới. -->
+      <section class="link-group" aria-labelledby="social-title">
+        <h2 class="group-title" id="social-title"><span>[</span> MẠNG XÃ HỘI <span>]</span></h2>
+        <div class="link-list">
+          <a class="link-card nes-btn" href="https://www.facebook.com/haithanh2505" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon facebook is-medium" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Facebook</strong><small>Kết nối và cập nhật hoạt động hằng ngày</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn" href="https://www.instagram.com/haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon instagram is-medium" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Instagram</strong><small>Lưu giữ khoảnh khắc và hình ảnh cá nhân</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn" href="https://www.tiktok.com/@haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon custom-icon tiktok-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M17 3h5c0 4 2 6 6 7v5c-3 0-5-1-7-3v9a8 8 0 1 1-8-8h2v5h-2a3 3 0 1 0 3 3V3z"/></svg>
+            </span>
+            <span class="link-copy"><strong>TikTok</strong><small>Video ngắn giải trí và chia sẻ vui</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn" href="https://locket.cam/haithanh.05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon custom-icon locket-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M16 28 4 16C-1 10 8 2 14 8l2 2 2-2c6-6 15 2 10 8L16 28z"/><path class="icon-cutout" d="M13 14h6v7h-6zM14 14v-2a2 2 0 0 1 4 0v2"/></svg>
+            </span>
+            <span class="link-copy"><strong>Locket</strong><small>Chia sẻ ảnh nhanh trực tiếp lên màn hình chính</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn" href="https://www.youtube.com/@ht404notfound" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon"><i class="nes-icon youtube is-medium" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>YouTube</strong><small>Kênh video của @ht404notfound</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Nhóm dự án và lưu trữ cá nhân. -->
+      <section class="link-group" aria-labelledby="projects-title">
+        <h2 class="group-title" id="projects-title"><span>[</span> DỰ ÁN &amp; GÓC LƯU TRỮ <span>]</span></h2>
+        <div class="link-list">
+          <a class="link-card nes-btn" href="https://github.com/haithanh05" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon icon-backdrop"><i class="nes-icon github is-medium" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>GitHub</strong><small>Kho mã nguồn và các dự án lập trình cá nhân</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+          <a class="link-card nes-btn" href="https://kyniem.ht05.id.vn/" target="_blank" rel="noopener noreferrer">
+            <span class="link-icon custom-icon book-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32"><path d="M3 6h9c2 0 4 2 4 4v17c0-3-2-4-4-4H3zM29 6h-9c-2 0-4 2-4 4v17c0-3 2-4 4-4h9z"/><path class="icon-detail" d="M6 10h5m-5 4h5m10-4h5m-5 4h5"/></svg>
+            </span>
+            <span class="link-copy"><strong>Web Kỷ Niệm</strong><small>Trang web lưu giữ những kỷ niệm đáng nhớ</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Nhóm liên hệ: nút sao chép không điều hướng khỏi trang. -->
+      <section class="link-group" aria-labelledby="contact-title">
+        <h2 class="group-title" id="contact-title"><span>[</span> LIÊN HỆ &amp; CHUYỂN KHOẢN NHANH <span>]</span></h2>
+        <div class="link-list">
+          <div class="link-card contact-card nes-btn">
+            <a class="contact-main" href="https://zalo.me/0988305473" target="_blank" rel="noopener noreferrer">
+              <span class="link-icon custom-icon zalo-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 5h22v17h-9l-7 6v-6H5z"/><path class="icon-detail" d="M10 10h12l-8 7h8"/></svg></span>
+              <span class="link-copy"><strong>Zalo</strong><small>Nhắn tin trực tiếp hoặc sao chép SĐT nhanh</small></span>
+            </a>
+            <button class="copy-button nes-btn" type="button" data-copy="0988305473" aria-label="Sao chép số điện thoại Zalo" title="Sao chép số điện thoại">⧉</button>
+          </div>
+          <button class="link-card copy-card nes-btn" type="button" data-copy="phamnguyenhaithanh4@gmail.com">
+            <span class="link-icon icon-backdrop"><i class="nes-icon gmail is-medium" aria-hidden="true"></i></span>
+            <span class="link-copy"><strong>Gmail</strong><small>Bấm để sao chép địa chỉ Email liên hệ</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </button>
+          <button class="link-card copy-card nes-btn" type="button" data-copy="472005472005">
+            <span class="link-icon custom-icon bank-mb-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 9h26v17H3zM5 6h22v3H5z"/><path class="icon-detail" d="M7 13h8v3H7zm12 8h7"/><circle cx="23" cy="15" r="2"/></svg></span>
+            <span class="link-copy"><strong>MB Bank</strong><small>STK MB Bank - Bấm để sao chép nhanh</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </button>
+          <button class="link-card copy-card nes-btn" type="button" data-copy="9988305473">
+            <span class="link-icon custom-icon bank-vcb-icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M3 9h26v17H3zM5 6h22v3H5z"/><path class="icon-detail" d="M7 13h8v3H7zm12 8h7"/><circle cx="23" cy="15" r="2"/></svg></span>
+            <span class="link-copy"><strong>Vietcombank (VCB)</strong><small>STK Vietcombank - Bấm để sao chép nhanh</small></span>
+            <span class="link-arrow" aria-hidden="true">▶</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="page-footer">INSERT COIN <span aria-hidden="true">◆</span> THANKS FOR VISITING</footer>
+    </div>
+  </main>
+
+  <!-- Hộp thoại QR dùng URL hiện tại, phù hợp khi triển khai trên GitHub Pages. -->
+  <dialog class="qr-dialog nes-dialog is-dark" id="qr-dialog" aria-labelledby="qr-title">
+    <form method="dialog">
+      <button class="dialog-close nes-btn" aria-label="Đóng cửa sổ">×</button>
+    </form>
+    <h2 id="qr-title">SCAN TO VISIT</h2>
+    <div id="qr-code" class="qr-code" aria-label="Mã QR dẫn tới trang này"></div>
+    <p class="qr-url" id="qr-url"></p>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
